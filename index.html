@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехноМир — Магазин современной техники и электроники</title>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            glow: '#00d2ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== ШАПКА (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-[#0b0f19]/80 border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-2.5 flex-shrink-0 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
+                        Техно<span class="text-blue-500">Мир</span>
+                    </span>
+                </a>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#catalog" class="hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">Каталог</a>
+                    <a href="#bestsellers" class="hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">Хит продаж</a>
+                    <a href="#about" class="hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">О нас</a>
+                    <a href="#contacts" class="hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Поиск (Desktop/Tablet) -->
+                <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm relative">
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="Поиск гаджетов..." 
+                        class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder-slate-400 dark:placeholder-slate-500"
+                    >
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+
+                <!-- Правые кнопки: Тема и Корзина -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Кнопка переключения темы -->
+                    <button 
+                        id="themeToggle" 
+                        aria-label="Переключить тему"
+                        class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                    >
+                        <!-- Иконка солнца (для темной темы) -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Иконка луны (для светлой темы) -->
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Кнопка корзины -->
+                    <button 
+                        id="cartBtn"
+                        class="relative flex items-center gap-2 px-3.5 py-2.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 transition-all active:scale-95"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Корзина</span>
+                        <span id="cartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-white text-blue-600 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Поиск для мобильных устройств -->
+            <div class="pb-3 md:hidden relative">
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="Поиск смартфонов, ноутбуков..." 
+                    class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                >
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ГЛАВНЫЙ БАННЕР (HERO) ==================== -->
+    <section class="relative overflow-hidden py-14 sm:py-20 lg:py-28">
+        <!-- Декоративное неоновое свечение на фоне -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/20 dark:bg-blue-500/15 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 -left-24 w-64 sm:w-80 h-64 sm:h-80 bg-cyan-400/20 dark:bg-cyan-400/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Текстовая часть -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-cyan-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 dark:bg-cyan-400 animate-pulse"></span>
+                        Новая коллекция 2026 уже в наличии
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                        Технологии будущего <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500">
+                            в ваших руках
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Откройте мир инновационных смартфонов, мощных ноутбуков, премиального звука и умного дома с официальной гарантией и быстрой доставкой.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold text-base shadow-xl shadow-blue-500/25 hover:shadow-cyan-500/35 transition-all transform hover:-translate-y-0.5 text-center">
+                            Перейти в каталог
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 text-slate-800 dark:text-slate-200 font-semibold text-base transition-all text-center">
+                            Наши преимущества
+                        </a>
+                    </div>
+
+                    <!-- Мини-статистика -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-200 dark:border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">500+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Товаров</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Поддержка</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">2 года</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Гарантия</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Визуальная часть (Стильная SVG-карточка флагмана) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/30 to-cyan-400/30 rounded-3xl blur-2xl transform rotate-3"></div>
+                        <div class="relative bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white">Хит продаж</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">В наличии</span>
+                            </div>
+                            <!-- Абстрактная векторная иллюстрация флагманского устройства -->
+                            <div class="w-full h-56 flex items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800/70 mb-6 relative overflow-hidden">
+                                <svg class="w-40 h-40 text-blue-500 drop-shadow-[0_0_25px_rgba(59,130,246,0.5)]" viewBox="0 0 200 200" fill="none">
+                                    <rect x="45" y="18" width="110" height="164" rx="22" fill="url(#phoneGrad)" stroke="currentColor" stroke-width="3"/>
+                                    <rect x="52" y="25" width="96" height="150" rx="16" fill="#0f172a"/>
+                                    <circle cx="100" cy="36" r="3" fill="#38bdf8"/>
+                                    <path d="M72 95L95 118L130 75" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                                    <rect x="75" y="135" width="50" height="6" rx="3" fill="#334155"/>
+                                    <rect x="85" y="148" width="30" height="4" rx="2" fill="#1e293b"/>
+                                    <defs>
+                                        <linearGradient id="phoneGrad" x1="45" y1="18" x2="155" y2="182" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#3b82f6"/>
+                                            <stop offset="1" stop-color="#06b6d4"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Aether Phone 16 Pro Max</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Титановый корпус • 512 ГБ • OLED 120 Гц</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-extrabold text-blue-600 dark:text-cyan-400">129 990 ₽</span>
+                                <a href="#catalog" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">
+                                    Смотреть →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАТАЛОГ И ФИЛЬТРЫ ==================== -->
+    <section id="catalog" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Заголовок секции -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8" id="bestsellers">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Каталог техники</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Выберите категорию или воспользуйтесь поиском</p>
+                </div>
+                <div id="resultsCount" class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Показано товаров: 9
+                </div>
+            </div>
+
+            <!-- Панель фильтров по категориям -->
+            <div id="categoryFilters" class="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-4 mb-8 no-scrollbar">
+                <!-- Кнопки категорий генерируются через JS -->
+            </div>
+
+            <!-- Сетка товаров -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Карточки товаров генерируются через JS -->
+            </div>
+
+            <!-- Состояние пустого поиска -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900/50 rounded-3xl border border-slate-200 dark:border-slate-800">
+                <svg class="w-16 h-16 mx-auto text-slate-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h3 class="text-lg font-bold mb-1">Ничего не найдено</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Попробуйте изменить поисковый запрос или выбрать другую категорию.</p>
+                <button id="resetFiltersBtn" class="px-5 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition-colors">
+                    Сбросить фильтры
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ ПРЕИМУЩЕСТВ ==================== -->
+    <section id="about" class="py-14 sm:py-20 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Почему выбирают ТехноМир</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Мы заботимся о каждом клиенте — от выбора устройства до послепродажного обслуживания.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Преимущество 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Гарантия качества</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Только оригинальная техника с официальной гарантией до 24 месяцев от производителя.</p>
+                </div>
+
+                <!-- Преимущество 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Быстрая доставка</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Экспресс-доставка курьером в день заказа или бесплатный самовывоз из удобного пункта.</p>
+                </div>
+
+                <!-- Преимущество 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Сервис 24/7</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Круглосуточная поддержка инженеров, настройка гаджетов и оперативный ремонт.</p>
+                </div>
+
+                <!-- Преимущество 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Выгодная рассрочка</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Оформите покупку в рассрочку 0% до 12 месяцев без скрытых комиссий и переплат.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer id="contacts" class="py-12 sm:py-16 bg-slate-100 dark:bg-[#070a12] border-t border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+                <!-- О бренде -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold">Техно<span class="text-blue-500">Мир</span></span>
+                    </a>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Ваш надежный проводник в мир современной электроники, умных гаджетов и передовых технологий.
+                    </p>
+                </div>
+
+                <!-- Навигация -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Навигация</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="#catalog" class="hover:text-blue-500 transition-colors">Каталог товаров</a></li>
+                        <li><a href="#bestsellers" class="hover:text-blue-500 transition-colors">Хиты продаж</a></li>
+                        <li><a href="#about" class="hover:text-blue-500 transition-colors">О компании</a></li>
+                        <li><a href="#contacts" class="hover:text-blue-500 transition-colors">Доставка и оплата</a></li>
+                    </ul>
+                </div>
+
+                <!-- Контакты -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Контакты</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span>+7 (800) 555-35-35</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>info@technomir.ru</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>ул. Технологическая, д. 42</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Режим работы -->
+                <div>
+                    <h4 class="font-bold mb-4 text-slate-900 dark:text-white">Режим работы</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Пн–Вс: 09:00 – 22:00</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Онлайн-заказы принимаются круглосуточно.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p>© 2026 «ТехноМир». Все права защищены.</p>
+                <p>Цены и наличие товаров носят демонстрационный характер.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ВЫДВИЖНАЯ ПАНЕЛЬ КОРЗИНЫ ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#0f1422] border-l border-slate-200 dark:border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Заголовок корзины -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <span>Корзина</span>
+                <span id="cartDrawerCount" class="text-sm font-medium text-slate-500 dark:text-slate-400">(0)</span>
+            </h2>
+            <button id="closeCartBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors" aria-label="Закрыть корзину">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Список товаров в корзине -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Товары рендерятся через JS -->
+        </div>
+
+        <!-- Подвал корзины (Итог и оформление) -->
+        <div id="cartFooter" class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Итого к оплате:</span>
+                <span id="cartTotalPrice" class="text-2xl font-extrabold text-blue-600 dark:text-cyan-400">0 ₽</span>
+            </div>
+            <button 
+                id="checkoutBtn"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-base shadow-lg shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium text-sm shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <span id="toastIcon" class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+        </span>
+        <span id="toastMessage">Товар добавлен в корзину</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        // Данные категорий
+        const categories = [
+            'Все',
+            'Смартфоны',
+            'Ноутбуки',
+            'Аудио',
+            'Умный дом',
+            'Бытовая техника'
+        ];
+
+        // Данные товаров (9 популярных устройств)
+        const products = [
+            {
+                id: 1,
+                name: 'Aether Phone 16 Pro Max',
+                category: 'Смартфоны',
+                price: 129990,
+                rating: 4.9,
+                badge: 'Хит',
+                badgeColor: 'from-amber-500 to-orange-500',
+                specs: '6.9" OLED 120 Гц • 512 ГБ • Титан',
+                iconType: 'phone'
+            },
+            {
+                id: 2,
+                name: 'NovaBook Ultra 15',
+                category: 'Ноутбуки',
+                price: 154990,
+                rating: 4.8,
+                badge: 'Новинка',
+                badgeColor: 'from-blue-500 to-cyan-400',
+                specs: '15.6" 3K • 32 ГБ RAM • SSD 1 ТБ',
+                iconType: 'laptop'
+            },
+            {
+                id: 3,
+                name: 'SoundSphere Pro ANC',
+                category: 'Аудио',
+                price: 29990,
+                rating: 4.9,
+                badge: 'Хит',
+                badgeColor: 'from-amber-500 to-orange-500',
+                specs: 'Активное шумоподавление • 40 ч работы',
+                iconType: 'headphones'
+            },
+            {
+                id: 4,
+                name: 'SmartHome Hub 360',
+                category: 'Умный дом',
+                price: 14990,
+                rating: 4.7,
+                badge: 'Новинка',
+                badgeColor: 'from-blue-500 to-cyan-400',
+                specs: 'Голосовое управление • Zigbee & Wi-Fi 6',
+                iconType: 'smarthome'
+            },
+            {
+                id: 5,
+                name: 'AeroClean Robot S8',
+                category: 'Бытовая техника',
+                price: 45990,
+                rating: 4.8,
+                badge: 'Хит',
+                badgeColor: 'from-amber-500 to-orange-500',
+                specs: 'Лидар-навигация • Влажная уборка • 6000 Па',
+                iconType: 'appliance'
+            },
+            {
+                id: 6,
+                name: 'Quantum S25 Edge',
+                category: 'Смартфоны',
+                price: 89990,
+                rating: 4.7,
+                badge: null,
+                specs: '6.4" AMOLED • 256 ГБ • 200 Мп камера',
+                iconType: 'phone'
+            },
+            {
+                id: 7,
+                name: 'CreatorPad Studio 14',
+                category: 'Ноутбуки',
+                price: 112990,
+                rating: 4.8,
+                badge: null,
+                specs: '14" Mini-LED • 16 ГБ RAM • Автономность 18 ч',
+                iconType: 'laptop'
+            },
+            {
+                id: 8,
+                name: 'Pulse Mini Speaker',
+                category: 'Аудио',
+                price: 12490,
+                rating: 4.6,
+                badge: 'Новинка',
+                badgeColor: 'from-blue-500 to-cyan-400',
+                specs: 'Звук 360° • Влагозащита IP67 • Bluetooth 5.4',
+                iconType: 'speaker'
+            },
+            {
+                id: 9,
+                name: 'Barista Pro Espresso',
+                category: 'Бытовая техника',
+                price: 64990,
+                rating: 4.9,
+                badge: null,
+                specs: 'Давление 19 бар • Встроенная кофемолка',
+                iconType: 'coffee'
+            }
+        ];
+
+        // Генератор стильных SVG-иллюстраций для карточек товаров
+        function getProductSVG(type) {
+            const icons = {
+                phone: `<svg class="w-24 h-24 text-blue-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <rect x="28" y="10" width="44" height="80" rx="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/>
+                    <rect x="33" y="16" width="34" height="68" rx="6" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                    <circle cx="50" cy="22" r="2" fill="currentColor"/>
+                    <path d="M40 50L48 58L62 42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`,
+                laptop: `<svg class="w-24 h-24 text-cyan-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <rect x="18" y="22" width="64" height="44" rx="6" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M10 68H90L85 78H15L10 68Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M36 44L44 36L52 44L64 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`,
+                headphones: `<svg class="w-24 h-24 text-indigo-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <path d="M20 55V48C20 31.4315 33.4315 18 50 18C66.5685 18 80 31.4315 80 48V55" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="15" y="50" width="16" height="28" rx="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5"/>
+                    <rect x="69" y="50" width="16" height="28" rx="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5"/>
+                </svg>`,
+                smarthome: `<svg class="w-24 h-24 text-emerald-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <path d="M20 46L50 20L80 46V80C80 82.2091 78.2091 84 76 84H24C21.7909 84 20 82.2091 20 80V46Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="50" cy="56" r="10" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M50 42V38M50 74V70M36 56H32M68 56H64" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+                appliance: `<svg class="w-24 h-24 text-blue-400 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="32" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="50" cy="50" r="18" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="50" cy="36" r="5" fill="currentColor"/>
+                </svg>`,
+                speaker: `<svg class="w-24 h-24 text-sky-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <rect x="28" y="14" width="44" height="72" rx="12" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="50" cy="34" r="8" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="50" cy="62" r="13" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="50" cy="62" r="4" fill="currentColor"/>
+                </svg>`,
+                coffee: `<svg class="w-24 h-24 text-amber-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none">
+                    <rect x="22" y="18" width="56" height="66" rx="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M36 52H64V64C64 70.6274 58.6274 76 52 76H48C41.3726 76 36 70.6274 36 64V52Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+                    <path d="M34 34H66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+            };
+            return icons[type] || icons.phone;
+        }
+
+        // Состояние приложения
+        let activeCategory = 'Все';
+        let searchQuery = '';
+        let cart = [];
+
+        // Форматирование цены в рублях
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        // Показ всплывающего уведомления (Toast)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        // Рендер кнопок категорий
+        function renderCategories() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/25' 
+                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-500/50'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Рендер карточек товаров
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Все' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.specs.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            resultsCount.textContent = `Показано товаров: ${filtered.length}`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="group flex flex-col bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+                    <!-- Верхняя область с изображением и бейджами -->
+                    <div class="relative w-full h-48 rounded-2xl bg-slate-100 dark:bg-slate-800/60 flex items-center justify-center mb-5 overflow-hidden">
+                        ${p.badge ? `
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r ${p.badgeColor} shadow-md">
+                                ${p.badge}
+                            </span>
+                        ` : ''}
+                        <div class="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-xs font-bold shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span>${p.rating}</span>
+                        </div>
+                        ${getProductSVG(p.iconType)}
+                    </div>
+
+                    <!-- Контент карточки -->
+                    <div class="text-xs font-semibold text-blue-600 dark:text-cyan-400 mb-1.5 uppercase tracking-wider">
+                        ${p.category}
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 group-hover:text-blue-500 dark:group-hover:text-cyan-400 transition-colors">
+                        ${p.name}
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5 flex-1">
+                        ${p.specs}
+                    </p>
+
+                    <!-- Цена и кнопка -->
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <div class="text-xl font-extrabold text-slate-900 dark:text-white">
+                            ${formatPrice(p.price)}
+                        </div>
+                        <button 
+                            onclick="addToCart(${p.id})"
+                            class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-md shadow-blue-600/20 active:scale-95 transition-all flex items-center gap-1.5"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>В корзину</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Логика корзины
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`«${product.name}» добавлен в корзину`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cartCount').textContent = totalQty;
+            document.getElementById('cartDrawerCount').textContent = `(${totalQty})`;
+            document.getElementById('cartTotalPrice').textContent = formatPrice(totalPrice);
+            document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <svg class="w-16 h-16 text-slate-300 dark:text-slate-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <p class="text-slate-600 dark:text-slate-400 font-medium mb-1">Ваша корзина пуста</p>
+                        <p class="text-xs text-slate-400 dark:text-slate-500">Добавьте понравившиеся устройства из каталога</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60">
+                    <div class="w-16 h-16 rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center flex-shrink-0 overflow-hidden p-1">
+                        <div class="scale-50">${getProductSVG(item.iconType)}</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-bold truncate">${item.name}</h4>
+                            <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-rose-500 transition-colors" aria-label="Удалить">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-blue-600 dark:text-cyan-400 font-bold mt-1">${formatPrice(item.price)}</p>
+                        <div class="flex items-center gap-2 mt-2.5">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors">−</button>
+                            <span class="text-sm font-semibold w-6 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Открытие / закрытие корзины
+        const cartBtn = document.getElementById('cartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                cartOverlay.classList.remove('opacity-0');
+                cartDrawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCart() {
+            cartOverlay.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Оформление заказа
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            cart = [];
+            updateCartUI();
+            closeCart();
+            showToast('Заказ успешно оформлен! Менеджер свяжется с вами.');
+        });
+
+        // Поиск (синхронизация десктопного и мобильного инпута)
+        const searchInput = document.getElementById('searchInput');
+        const searchInputMobile = document.getElementById('searchInputMobile');
+
+        function handleSearch(e) {
+            searchQuery = e.target.value;
+            searchInput.value = searchQuery;
+            searchInputMobile.value = searchQuery;
+            renderProducts();
+        }
+
+        searchInput.addEventListener('input', handleSearch);
+        searchInputMobile.addEventListener('input', handleSearch);
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            activeCategory = 'Все';
+            searchQuery = '';
+            searchInput.value = '';
+            searchInputMobile.value = '';
+            renderCategories();
+            renderProducts();
+        });
+
+        // Переключение светлой и темной темы
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Инициализация
+        renderCategories();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
